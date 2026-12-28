@@ -48,25 +48,6 @@ jobs:
               assert 'app/static/equipment-icons.js' in archive.namelist(), 'Equipment icon library missing from approved RC1'
               assert 'app/static/equipment-icons.css' in archive.namelist(), 'Equipment icon styles missing from approved RC1'
           PY
-      - name: Apply approved RC1 quota update once
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          archive=ITControl_Community_RC1.zip
-          mkdir previous checked
-          gh release download RC1 -p "$archive" -p "$archive.sha256" -D previous
-          (cd previous && sha256sum -c "$archive.sha256")
-          current=$(sha256sum "previous/$archive" | cut -d' ' -f1)
-          if [ "$current" = 'f679fcafa740f0b3ffe3c085ffa370e2b8aba21e575aa00a4c7883302bb6d322' ]; then
-            trap 'gh release upload RC1 "previous/$archive" "previous/$archive.sha256" --clobber' ERR
-            gh release upload RC1 "releases/$archive" "releases/$archive.sha256" --clobber
-            gh release download RC1 -p "$archive" -p "$archive.sha256" -D checked
-            cmp "checked/$archive" "releases/$archive"
-            cmp "checked/$archive.sha256" "releases/$archive.sha256"
-            trap - ERR
-          fi
       - name: Verify published RC1 asset is unchanged
         env:
           GH_TOKEN: ${{ github.token }}
