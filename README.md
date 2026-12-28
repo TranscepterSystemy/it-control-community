@@ -10,7 +10,7 @@
 
 | Скачать | Посмотреть | Разобраться |
 | --- | --- | --- |
-| **[Community RC1 для Windows + Docker](https://github.com/TranscepterSystemy/it-control-community/releases/download/RC1/ITControl_Community_RC1.zip)** | **[Сайт и демо](https://it-controller.ru/)** | **[Руководство пользователя](https://github.com/TranscepterSystemy/it-control-community/blob/main/docs/ITControl_User_Manual_v2_RC1.pdf)** |
+| **[Community RC1 для Windows + Docker](https://github.com/TranscepterSystemy/it-control-community/raw/refs/heads/main/releases/ITControl_Community_RC1.zip)** | **[Сайт и демо](https://it-controller.ru/)** | **[Руководство пользователя](https://github.com/TranscepterSystemy/it-control-community/blob/main/docs/ITControl_User_Manual_v2_RC1.pdf)** |
 
 > **RC1 — кандидат в релиз, а не Stable.** Предназначен для публичного тестирования. Бесплатная редакция поддерживает ручной учёт; автоматический сбор и мониторинг относятся к отдельным коммерческим модулям.
 
@@ -22,11 +22,11 @@
 
 ## Скачать Community RC1
 
-**[Скачать IT.Control Community RC1](https://github.com/TranscepterSystemy/it-control-community/releases/download/RC1/ITControl_Community_RC1.zip)**
+**[Скачать IT.Control Community RC1](https://github.com/TranscepterSystemy/it-control-community/raw/refs/heads/main/releases/ITControl_Community_RC1.zip)**
 
 Архив содержит актуальную сборку Community RC1 для запуска через `START.cmd`. Скачивание доступно всем без авторизации. Текущая сборка включает бесплатный модуль учёта ИТ-расходов и унифицированные схематичные пиктограммы оборудования в стиле интерфейса IT.Control.
 
-[SHA-256 архива](https://github.com/TranscepterSystemy/it-control-community/releases/download/RC1/ITControl_Community_RC1.zip.sha256) · `f679fcafa740f0b3ffe3c085ffa370e2b8aba21e575aa00a4c7883302bb6d322`
+[SHA-256 архива](https://github.com/TranscepterSystemy/it-control-community/raw/refs/heads/main/releases/ITControl_Community_RC1.zip.sha256) · `32648292e696cac61cb81412a0ad2eb8afae7292e02766bbdfc1112983e3de36`
 
 Для установки используй архив **ITControl_Community_RC1.zip** по ссылке выше.
 
@@ -55,16 +55,16 @@ Community предназначена прежде всего для **ручно
 
 Community бесплатна без ограничения по сроку использования, но имеет ограничения по масштабу инфраструктуры.
 
-**Для Community RC1 утверждены лимиты на 225 единиц оборудования (включая NAS), 25 рабочих мест и 25 сотрудников. В архиве по ссылке выше пока действует прежний лимит оборудования – 25 единиц.**
+**Для Community RC1 утверждены лимиты на 225 единиц оборудования (включая NAS), 25 рабочих мест и 25 сотрудников.**
 
-| Объект | Лимит в опубликованном ZIP |
+| Объект | Лимит Community |
 |---|---:|
 | Организации | 1 |
 | Компании | 1 |
 | Площадки | до 3 |
 | Сотрудники | до 25 |
 | Рабочие места | до 25 |
-| Оборудование | до 25 единиц суммарно |
+| Оборудование | до 225 единиц суммарно |
 | Пользователи IT.Control | до 3 учётных записей |
 
 Серверы, NAS, компьютеры, ноутбуки, принтеры и другие IT-активы входят в **общий лимит оборудования**.
@@ -152,7 +152,9 @@ RC-контур устанавливается отдельно от уже су
 
 ## Проверки перед публикацией
 
-Проверены приложение на Windows и Linux, подготовка запуска через `cmd.exe` и Windows PowerShell 5.1, вход и выход, права доступа, обновление с сохранением пароля и данных, Chromium и Docker с PostgreSQL. Запуск на Windows подтверждён автором проекта.
+Сборка с лимитом 225 единиц оборудования прошла проверку на Linux с SQLite. Повторный запуск на Windows с Docker Desktop пока не проверен.
+
+Для предыдущей сборки проверены приложение на Windows и Linux, подготовка запуска через `cmd.exe` и Windows PowerShell 5.1, вход и выход, права доступа, обновление с сохранением пароля и данных, Chromium и Docker с PostgreSQL. Запуск на Windows подтверждён автором проекта.
 
 [Условия бесплатного использования](LICENSE.txt)
 
